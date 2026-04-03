@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Image Slider</title>
+
+    <style>
+      body {
+        margin: 100px 450px;
+        background-color: white;
+      }
+      .container {
+        background: lightblue;
+        padding: 20px;
+        border-radius: 15px;
+        text-align: center;
+        width: 300px;
+      }
+      img {
+        width: 100%;
+        height: 200px;
+        border-radius: 10px;
+      }
+      button {
+        margin: 10px;
+        padding: 8px 15px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+        <h2>Slider</h2>
+        <img id="imageSlider">
+        <button id="prevBtn">Prev</button>
+        <span id="text">Image 1 of 4</span>
+        <button id="nextBtn">Next</button>
+    </div>
+    <script>
+      const images = ["images/img1.jpg", "images/img2.jpg", "images/img3.jpg", "images/img4.jpg"]; 
+      const img = document.getElementById("imageSlider");
+      const prevBtn = document.getElementById("prevBtn");
+      const text = document.getElementById("text");
+      const nextBtn = document.getElementById("nextBtn");
+      let index = 0;
+
+      function showImage() {
+        img.src = images[index];
+        text.textContent = "Image " + (index + 1) + " of " + images.length;
+      }
+      showImage();
+
+      nextBtn.addEventListener("click", () => {
+        index++;
+        if (index >= images.length) {
+          index = 0;
+        }
+        showImage();
+      });
+
+      prevBtn.addEventListener("click", () => {
+        index--;
+        if (index < 0) {
+          index = images.length - 1;
+        }
+        showImage();
+      });
+    </script>
+  </body>
+</html>
